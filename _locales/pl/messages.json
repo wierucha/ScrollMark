@@ -1,0 +1,44 @@
+{
+  "extName": { "message": "ScrollMark" },
+  "extDescription": { "message": "Zapisuj dokładne pozycje na stronach internetowych i wracaj do nich później." },
+  "cmdSave": { "message": "Zapisz bieżącą pozycję przewijania" },
+  "menuSave": { "message": "Zapisz tę pozycję w ScrollMark" },
+  "saveButton": { "message": "＋ Zapisz bieżącą pozycję" },
+  "savedPositions": { "message": "Zapisane pozycje" },
+  "positionsCount": {
+    "message": "Zapisane pozycje: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "searchPlaceholder": { "message": "Szukaj zapisanych pozycji" },
+  "emptyNone": { "message": "Brak zapisanych pozycji.\nPrzewiń do wybranego miejsca i zapisz je." },
+  "emptyNoMatches": { "message": "Brak wyników." },
+  "groupThisPage": { "message": "Na tej stronie" },
+  "groupOther": { "message": "Inne strony" },
+  "btnOpen": { "message": "Otwórz" },
+  "btnRename": { "message": "Zmień nazwę" },
+  "btnDelete": { "message": "Usuń" },
+  "btnUndo": { "message": "Cofnij" },
+  "deletedNotice": { "message": "Usunięto pozycję." },
+  "statusSaved": { "message": "Zapisano pozycję." },
+  "statusUpdated": { "message": "Zaktualizowano istniejącą pozycję w tym miejscu." },
+  "statusCannotSave": { "message": "Ta strona nie pozwala na rozszerzenia (np. strony about: lub strona dodatków)." },
+  "footerLocal": { "message": "Zapisane lokalnie w tym profilu Firefoksa." },
+  "footerBackup": { "message": "Eksport / import" },
+  "optionsTitle": { "message": "ScrollMark – eksport / import" },
+  "exportHeading": { "message": "Eksport" },
+  "exportHelp": { "message": "Pobierz wszystkie zapisane pozycje jako plik JSON." },
+  "exportButton": { "message": "Eksportuj zakładki" },
+  "importHeading": { "message": "Import" },
+  "importHelp": { "message": "Dodaj pozycje z eksportu ScrollMark. Istniejące zostaną zachowane." },
+  "importButton": { "message": "Importuj zakładki…" },
+  "exportedStatus": {
+    "message": "Wyeksportowano: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "importedStatus": {
+    "message": "Zaimportowano: $ADDED$, pominięto: $SKIPPED$ (duplikaty lub nieprawidłowe).",
+    "placeholders": { "added": { "content": "$1" }, "skipped": { "content": "$2" } }
+  },
+  "importBadJson": { "message": "Ten plik nie jest prawidłowym plikiem JSON." },
+  "importBadFormat": { "message": "Ten plik nie wygląda na eksport ScrollMark." }
+}
