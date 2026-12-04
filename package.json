@@ -1,0 +1,23 @@
+{
+  "name": "scrollmark",
+  "private": true,
+  "description": "Firefox add-on that bookmarks exact positions inside webpages.",
+  "author": "wierucha (https://github.com/wierucha)",
+  "license": "MIT",
+  "scripts": {
+    "lint": "npx --yes web-ext lint",
+    "build": "npx --yes web-ext build --overwrite-dest"
+  },
+  "webExt": {
+    "sourceDir": ".",
+    "ignoreFiles": [
+      "README.md",
+      "logo_scrollmark.png",
+      "package.json",
+      "package-lock.json",
+      ".gitignore",
+      "node_modules",
+      "web-ext-artifacts"
+    ]
+  }
+}

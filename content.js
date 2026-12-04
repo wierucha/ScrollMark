@@ -11,6 +11,8 @@
     };
   }, true);
 
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
   function cssPath(el) {
     if (!(el instanceof Element)) return null;
     const parts = [];
@@ -36,18 +38,35 @@
     return (el?.innerText || el?.textContent || "").replace(/\s+/g, " ").trim();
   }
 
+  // Fixed and sticky elements (headers, cookie banners) stay on screen while the page
+  // scrolls, so they can't tell us where in the page we are.
+  function isPinned(el) {
+    for (let node = el; node && node.nodeType === Node.ELEMENT_NODE; node = node.parentElement) {
+      const position = getComputedStyle(node).position;
+      if (position === "fixed" || position === "sticky") return true;
+    }
+    return false;
+  }
+
+  function pickElement(x, y, preferred) {
+    if (preferred instanceof Element && !isPinned(preferred)) return preferred;
+    const stack = document.elementsFromPoint(x, y);
+    return stack.find((el) => !isPinned(el)) || preferred || stack[0] || null;
+  }
+
   function getAnchor(source) {
-    let el = null;
-    let point = null;
+    let point;
+    let preferred = null;
     if (source === "context" && lastContextPoint) {
-      el = lastContextPoint.target instanceof Element ? lastContextPoint.target : lastContextPoint.target?.parentElement;
       point = lastContextPoint;
+      const target = lastContextPoint.target;
+      preferred = target instanceof Element ? target : target?.parentElement;
     } else {
       const x = Math.min(Math.max(8, window.innerWidth / 3), window.innerWidth - 8);
       const y = Math.min(100, Math.max(8, window.innerHeight / 3));
-      el = document.elementFromPoint(x, y);
       point = { x, y };
     }
+    const el = pickElement(point.x, point.y, preferred);
     if (!el) return {};
     const rect = el.getBoundingClientRect();
     return {
@@ -58,29 +77,13 @@
     };
   }
 
-  browser.runtime.onMessage.addListener((message) => {
-    if (message?.type === "PING") return Promise.resolve({ ok: true });
-    if (message?.type === "SAVE_POSITION") {
-      const anchor = getAnchor(message.source);
-      const record = {
-        id: crypto.randomUUID(),
-        url: location.href,
-        title: document.title || location.hostname,
-        savedAt: Date.now(),
-        scrollY: window.scrollY,
-        ...anchor
-      };
-      return browser.storage.local.get({ scrollmarks: [] }).then(({ scrollmarks }) =>
-        browser.storage.local.set({ scrollmarks: [record, ...scrollmarks] }).then(() => ({ ok: true, record }))
-      );
-    }
-  });
-
   function findByText(text) {
     let best = null;
     let bestLength = Infinity;
     const candidates = document.querySelectorAll("p, h1, h2, h3, h4, h5, h6, li, blockquote, pre, td, figcaption, article, section, div, span");
     for (const el of candidates) {
+      // Cheap length check first: reading innerText forces layout.
+      if (el.textContent.length * 2 < text.length) continue;
       const t = normalize(el);
       // The smallest element containing the text is the original anchor, not a wrapper around it.
       if (t.length < bestLength && t.includes(text)) {
@@ -101,30 +104,86 @@
     ], { duration: 2200, easing: "ease-out" });
   }
 
-  async function restore(record) {
-    const maxWait = 9000;
-    const started = Date.now();
-    let found = null;
+  function targetTop(el, record) {
+    const rect = el.getBoundingClientRect();
+    const offset = Math.min(record.offsetInElement || 0, Math.max(0, rect.height - 1));
+    return Math.max(0, rect.top + window.scrollY + offset - (record.viewportY || 100));
+  }
 
-    // Allow images, fonts and client-rendered content to settle before locating the anchor.
-    while (Date.now() - started < maxWait) {
-      if (record.selector) {
-        try { found = document.querySelector(record.selector); } catch (_) {}
+  // Images and lazy content can keep shifting the layout after the first scroll, so keep
+  // nudging back to the target for a few seconds, unless the user takes over.
+  function holdPosition(compute, duration = 3000) {
+    const events = ["wheel", "touchstart", "keydown", "mousedown"];
+    let active = true;
+    const stop = () => {
+      active = false;
+      for (const name of events) window.removeEventListener(name, stop, true);
+    };
+    for (const name of events) window.addEventListener(name, stop, { capture: true, passive: true });
+    const started = Date.now();
+    (function tick() {
+      if (!active) return;
+      if (Date.now() - started > duration) return stop();
+      const target = compute();
+      if (Math.abs(window.scrollY - target) > 2) window.scrollTo({ top: target, behavior: "instant" });
+      setTimeout(tick, 100);
+    })();
+  }
+
+  async function restore(record) {
+    const started = Date.now();
+    const prefix = (record.text || "").slice(0, 80);
+    let found = null;
+    let weak = null;
+
+    // Allow client-rendered content to appear before locating the anchor.
+    for (let i = 0; Date.now() - started < 9000; i++) {
+      let el = null;
+      try { el = record.selector ? document.querySelector(record.selector) : null; } catch (_) {}
+      if (el) {
+        // A selector can match a different element after the page changes; check the text.
+        if (!prefix || normalize(el).includes(prefix)) { found = el; break; }
+        weak = el;
       }
-      if (!found && record.text) found = findByText(record.text);
-      if (found) break;
-      await new Promise(resolve => setTimeout(resolve, 250));
+      if (record.text && i % 4 === 0) {
+        const byText = findByText(record.text);
+        if (byText) { found = byText; break; }
+      }
+      if (weak && Date.now() - started > 3000) break;
+      await sleep(250);
     }
+    found = found || weak;
 
     if (found) {
-      const rect = found.getBoundingClientRect();
-      const offset = Math.min(record.offsetInElement || 0, Math.max(0, rect.height - 1));
-      window.scrollTo({ top: Math.max(0, rect.top + window.scrollY + offset - (record.viewportY || 100)), behavior: "instant" });
+      const compute = () => (found.isConnected ? targetTop(found, record) : record.scrollY || 0);
+      window.scrollTo({ top: compute(), behavior: "instant" });
       highlight(found);
+      holdPosition(compute);
     } else {
-      window.scrollTo({ top: record.scrollY || 0, behavior: "instant" });
+      const compute = () => record.scrollY || 0;
+      window.scrollTo({ top: compute(), behavior: "instant" });
+      holdPosition(compute);
     }
   }
+
+  browser.runtime.onMessage.addListener((message) => {
+    if (message?.type === "PING") return Promise.resolve({ ok: true });
+    if (message?.type === "BUILD_RECORD") {
+      return Promise.resolve({
+        record: {
+          url: location.href,
+          title: document.title || location.hostname,
+          scrollY: window.scrollY,
+          ...getAnchor(message.source)
+        }
+      });
+    }
+    // Jump to a saved position on the page that is already open.
+    if (message?.type === "RESTORE_POSITION") {
+      restore(message.record);
+      return Promise.resolve({ ok: true });
+    }
+  });
 
   // If this tab was opened from the ScrollMark list, the background script has a position waiting.
   browser.runtime.sendMessage({ type: "GET_PENDING_RESTORE" }).then((record) => {

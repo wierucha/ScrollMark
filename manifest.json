@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "ScrollMark",
-  "version": "1.1.1",
-  "description": "Bookmark exact positions on webpages and return to them later.",
+  "name": "__MSG_extName__",
+  "version": "1.5.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
   "author": "wierucha",
   "homepage_url": "https://github.com/wierucha",
   "icons": {
@@ -23,11 +24,11 @@
       "suggested_key": {
         "default": "Alt+Shift+S"
       },
-      "description": "Save the current scroll position"
+      "description": "__MSG_cmdSave__"
     }
   },
   "action": {
-    "default_title": "ScrollMark",
+    "default_title": "__MSG_extName__",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png"
@@ -40,6 +41,7 @@
   },
   "background": {
     "scripts": [
+      "marks.js",
       "background.js"
     ]
   },
@@ -51,8 +53,7 @@
       "js": [
         "content.js"
       ],
-      "run_at": "document_idle",
-      "all_frames": false
+      "run_at": "document_idle"
     }
   ],
   "browser_specific_settings": {

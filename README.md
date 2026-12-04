@@ -5,12 +5,12 @@
 Firefox add-on that bookmarks exact positions inside webpages and brings you back to them later.
 
 ## Features
-- Save the current position from the toolbar popup.
-- Right-click any spot and choose **Bookmark this position with ScrollMark**.
-- Keyboard shortcut to save (Alt+Shift+S by default).
-- Opened positions are briefly highlighted so you see where you landed.
-- Multiple positions per page, with search, rename and delete.
+- Save a position from the toolbar, the right-click menu, or Alt+Shift+S.
+- Jump back to the exact spot; it is highlighted and stays put while the page finishes loading.
+- Several positions per page, with search, rename, delete and undo.
+- Positions on the current page are listed first.
 - Export and import your bookmarks as JSON.
+- English and Polish.
 - Everything stays local in your Firefox profile.
 
 ## Author
