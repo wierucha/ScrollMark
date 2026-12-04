@@ -1,0 +1,44 @@
+{
+  "extName": { "message": "ScrollMark" },
+  "extDescription": { "message": "Bookmark exact positions on webpages and return to them later." },
+  "cmdSave": { "message": "Save the current scroll position" },
+  "menuSave": { "message": "Bookmark this position with ScrollMark" },
+  "saveButton": { "message": "＋ Save current position" },
+  "savedPositions": { "message": "Saved positions" },
+  "positionsCount": {
+    "message": "Saved positions: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "searchPlaceholder": { "message": "Search saved positions" },
+  "emptyNone": { "message": "No saved positions yet.\nScroll to a spot and save it." },
+  "emptyNoMatches": { "message": "No matches." },
+  "groupThisPage": { "message": "On this page" },
+  "groupOther": { "message": "Other pages" },
+  "btnOpen": { "message": "Open" },
+  "btnRename": { "message": "Rename" },
+  "btnDelete": { "message": "Delete" },
+  "btnUndo": { "message": "Undo" },
+  "deletedNotice": { "message": "Position deleted." },
+  "statusSaved": { "message": "Position saved." },
+  "statusUpdated": { "message": "Updated the existing position at this spot." },
+  "statusCannotSave": { "message": "This page doesn't allow extensions (for example about: pages or the add-ons site)." },
+  "footerLocal": { "message": "Saved locally in this Firefox profile." },
+  "footerBackup": { "message": "Export / import" },
+  "optionsTitle": { "message": "ScrollMark – Export / import" },
+  "exportHeading": { "message": "Export" },
+  "exportHelp": { "message": "Download all saved positions as a JSON file." },
+  "exportButton": { "message": "Export bookmarks" },
+  "importHeading": { "message": "Import" },
+  "importHelp": { "message": "Add positions from a ScrollMark export. Existing ones are kept." },
+  "importButton": { "message": "Import bookmarks…" },
+  "exportedStatus": {
+    "message": "Exported: $COUNT$",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "importedStatus": {
+    "message": "Imported: $ADDED$, skipped: $SKIPPED$ (duplicates or invalid).",
+    "placeholders": { "added": { "content": "$1" }, "skipped": { "content": "$2" } }
+  },
+  "importBadJson": { "message": "That file isn't valid JSON." },
+  "importBadFormat": { "message": "That file doesn't look like a ScrollMark export." }
+}
