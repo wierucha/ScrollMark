@@ -1,36 +1,50 @@
 <!doctype html>
 <html>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ScrollMark</title>
-<link rel="stylesheet" href="popup.css">
+  <meta charset="utf-8">
+  <title>ScrollMark</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
 </head>
-<body>
-<header>
-  <div class="brand"><img src="icons/icon-48.png" alt="" width="24" height="24">ScrollMark</div>
-  <button id="save" class="primary" data-i18n="saveButton"></button>
-</header>
-<div id="status" role="status"></div>
-<div id="undoBar" hidden>
-  <span data-i18n="deletedNotice"></span>
-  <button id="undo" class="link" data-i18n="btnUndo"></button>
-</div>
-<main>
-  <div class="section-head">
-    <h1 data-i18n="savedPositions"></h1>
-    <span id="count">0</span>
+<body class="popup">
+  <header>
+    <img src="icons/icon-48.png" alt="" width="32" height="32">
+    <span class="title">ScrollMark</span>
+    <button id="btn-library" class="icon-btn" type="button" data-i18n-aria="openLibrary" data-i18n-title="openLibrary"></button>
+    <button id="btn-sidebar" class="icon-btn" type="button" data-i18n-aria="toggleSidebar" data-i18n-title="toggleSidebar"></button>
+    <button id="btn-settings" class="icon-btn" type="button" data-i18n-aria="openSettings" data-i18n-title="openSettings"></button>
+  </header>
+
+  <div class="save-row">
+    <button id="save" class="btn primary big" type="button">
+      <span class="grow" data-i18n="saveButton"></span>
+      <kbd id="shortcut"></kbd>
+    </button>
   </div>
-  <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchPlaceholder" hidden>
-  <div id="empty" class="empty"></div>
-  <ul id="items"></ul>
-</main>
-<footer>
-  <span data-i18n="footerLocal"></span>
-  <button id="backup" class="link" data-i18n="footerBackup"></button>
-</footer>
-<script src="marks.js"></script>
-<script src="i18n.js"></script>
-<script src="popup.js"></script>
+
+  <section id="resume" class="resume" hidden>
+    <div class="grow">
+      <div class="resume-title" data-i18n="resumeTitle"></div>
+      <div class="muted small" id="resume-sub"></div>
+    </div>
+    <button id="resume-go" class="btn primary" type="button" data-i18n="bannerResume"></button>
+  </section>
+
+  <div class="search">
+    <input id="q" class="field" type="search" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchLabel" autocomplete="off">
+    <kbd class="slash">/</kbd>
+  </div>
+
+  <main id="list" aria-live="polite"></main>
+
+  <footer>
+    <span class="muted small lock" id="local"></span>
+    <button id="btn-export" class="link" type="button" data-i18n="footerBackup"></button>
+  </footer>
+
+  <script src="marks.js"></script>
+  <script src="common.js"></script>
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
 </body>
 </html>

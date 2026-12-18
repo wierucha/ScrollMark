@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="libraryTitle"></title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="library.css">
+</head>
+<body class="lib">
+  <div class="layout">
+    <nav id="nav" aria-label="ScrollMark"></nav>
+
+    <main id="main">
+      <div class="top">
+        <h1 id="title"></h1>
+        <span id="subtitle" class="muted"></span>
+      </div>
+      <select id="view-select" class="field compact-only" data-i18n-aria="viewLabel"></select>
+
+      <section id="list-view">
+        <div class="tools">
+          <div class="search">
+            <input id="q" class="field" type="search" data-i18n-placeholder="searchLibrary" data-i18n-aria="searchLabel" autocomplete="off">
+          </div>
+          <select id="sort" class="field sort" data-i18n-aria="sortLabel">
+            <option value="newest" data-i18n="sortNewest"></option>
+            <option value="oldest" data-i18n="sortOldest"></option>
+            <option value="title" data-i18n="sortTitle"></option>
+            <option value="site" data-i18n="sortSite"></option>
+          </select>
+        </div>
+        <div id="bulk" class="bulk" hidden></div>
+        <ul id="rows" class="rows"></ul>
+        <p id="empty" class="empty" hidden></p>
+      </section>
+
+      <section id="reading-view" hidden></section>
+      <section id="settings-view" hidden></section>
+    </main>
+
+    <aside id="detail" aria-label="Selected position"></aside>
+  </div>
+
+  <dialog id="export-dialog">
+    <form method="dialog" id="export-form">
+      <h2 data-i18n="exportHeading"></h2>
+      <div class="radios" id="export-formats"></div>
+      <label class="label" for="export-scope" data-i18n="exportScope"></label>
+      <select id="export-scope" class="field"></select>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="export-cancel" data-i18n="btnCancel"></button>
+        <button class="btn primary" type="submit" value="ok" data-i18n="exportButton"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="prompt-dialog">
+    <form method="dialog" id="prompt-form">
+      <h2 id="prompt-title"></h2>
+      <input id="prompt-input" class="field" list="tag-list" autocomplete="off">
+      <datalist id="tag-list"></datalist>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="prompt-cancel" data-i18n="btnCancel"></button>
+        <button class="btn primary" type="submit" value="ok" id="prompt-ok"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text" class="muted"></p>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="confirm-cancel" data-i18n="btnCancel"></button>
+        <button class="btn primary" type="submit" value="ok" id="confirm-ok"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <input id="file" type="file" accept=".json,application/json" hidden>
+
+  <script src="marks.js"></script>
+  <script src="common.js"></script>
+  <script src="i18n.js"></script>
+  <script src="library.js"></script>
+</body>
+</html>

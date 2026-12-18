@@ -6,11 +6,15 @@ Firefox add-on that bookmarks exact positions inside webpages and brings you bac
 
 ## Features
 - Save a position from the toolbar, the right-click menu, or Alt+Shift+S.
-- Jump back to the exact spot; it is highlighted and stays put while the page finishes loading.
-- Several positions per page, with search, rename, delete and undo.
-- Positions on the current page are listed first.
-- Export and import your bookmarks as JSON.
-- English and Polish.
+- Finds the spot again even if the page changed: it matches the text you saved, not just the scroll offset.
+- Optional reading memory: resume long pages where you left off.
+- Notes, tags and smart default names.
+- Full library page and sidebar with search, bulk actions and undo.
+- Markers on the page, with Alt+Shift+Up/Down to jump between them.
+- Share links that open the saved text highlighted.
+- Media timestamps for video and audio.
+- Export as JSON, Markdown or browser bookmarks; import JSON.
+- Light and dark themes. English and Polish.
 - Everything stays local in your Firefox profile.
 
 ## Author
