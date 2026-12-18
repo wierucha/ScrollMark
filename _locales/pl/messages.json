@@ -1,44 +1,583 @@
 {
-  "extName": { "message": "ScrollMark" },
-  "extDescription": { "message": "Zapisuj dokładne pozycje na stronach internetowych i wracaj do nich później." },
-  "cmdSave": { "message": "Zapisz bieżącą pozycję przewijania" },
-  "menuSave": { "message": "Zapisz tę pozycję w ScrollMark" },
-  "saveButton": { "message": "＋ Zapisz bieżącą pozycję" },
-  "savedPositions": { "message": "Zapisane pozycje" },
-  "positionsCount": {
-    "message": "Zapisane pozycje: $COUNT$",
-    "placeholders": { "count": { "content": "$1" } }
+  "extName": {
+    "message": "ScrollMark"
   },
-  "searchPlaceholder": { "message": "Szukaj zapisanych pozycji" },
-  "emptyNone": { "message": "Brak zapisanych pozycji.\nPrzewiń do wybranego miejsca i zapisz je." },
-  "emptyNoMatches": { "message": "Brak wyników." },
-  "groupThisPage": { "message": "Na tej stronie" },
-  "groupOther": { "message": "Inne strony" },
-  "btnOpen": { "message": "Otwórz" },
-  "btnRename": { "message": "Zmień nazwę" },
-  "btnDelete": { "message": "Usuń" },
-  "btnUndo": { "message": "Cofnij" },
-  "deletedNotice": { "message": "Usunięto pozycję." },
-  "statusSaved": { "message": "Zapisano pozycję." },
-  "statusUpdated": { "message": "Zaktualizowano istniejącą pozycję w tym miejscu." },
-  "statusCannotSave": { "message": "Ta strona nie pozwala na rozszerzenia (np. strony about: lub strona dodatków)." },
-  "footerLocal": { "message": "Zapisane lokalnie w tym profilu Firefoksa." },
-  "footerBackup": { "message": "Eksport / import" },
-  "optionsTitle": { "message": "ScrollMark – eksport / import" },
-  "exportHeading": { "message": "Eksport" },
-  "exportHelp": { "message": "Pobierz wszystkie zapisane pozycje jako plik JSON." },
-  "exportButton": { "message": "Eksportuj zakładki" },
-  "importHeading": { "message": "Import" },
-  "importHelp": { "message": "Dodaj pozycje z eksportu ScrollMark. Istniejące zostaną zachowane." },
-  "importButton": { "message": "Importuj zakładki…" },
+  "extDescription": {
+    "message": "Zapisuj dokładne miejsca na stronach, wracaj do przerwanego czytania i łatwo odnajduj zapisane fragmenty w swojej bibliotece."
+  },
+  "cmdSave": {
+    "message": "Zapisz bieżące miejsce na stronie"
+  },
+  "cmdNext": {
+    "message": "Przejdź do następnego zapisanego miejsca na tej stronie"
+  },
+  "cmdPrev": {
+    "message": "Przejdź do poprzedniego zapisanego miejsca na tej stronie"
+  },
+  "cmdSidebar": {
+    "message": "Otwórz lub zamknij panel boczny ScrollMark"
+  },
+  "menuSave": {
+    "message": "Zapisz to miejsce w ScrollMark"
+  },
+  "openLibrary": {
+    "message": "Otwórz bibliotekę"
+  },
+  "toggleSidebar": {
+    "message": "Pokaż lub ukryj panel boczny"
+  },
+  "openSettings": {
+    "message": "Ustawienia"
+  },
+  "saveButton": {
+    "message": "Zapisz to miejsce"
+  },
+  "resumeTitle": {
+    "message": "Wznów czytanie"
+  },
+  "resumeSub": {
+    "message": "$P1$% · $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "bannerResume": {
+    "message": "Wznów"
+  },
+  "searchPlaceholder": {
+    "message": "Szukaj zapisanych miejsc, notatek i tagów"
+  },
+  "searchLabel": {
+    "message": "Szukaj zapisanych miejsc"
+  },
+  "footerLocal": {
+    "message": "Zapisane tylko na tym urządzeniu"
+  },
+  "footerBackup": {
+    "message": "Eksport / import"
+  },
+  "emptyNone": {
+    "message": "Nie masz jeszcze zapisanych miejsc.\nPrzewiń stronę do wybranego fragmentu i zapisz go."
+  },
+  "emptyNoMatches": {
+    "message": "Brak wyników."
+  },
+  "groupThisPage": {
+    "message": "Na tej stronie"
+  },
+  "groupOther": {
+    "message": "Inne strony"
+  },
+  "removeAllHere": {
+    "message": "Usuń wszystkie"
+  },
+  "nPositions": {
+    "message": "Zapisane miejsca: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "showSite": {
+    "message": "Pokaż zapisane miejsca w witrynie $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAria": {
+    "message": "Otwórz: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "moreActions": {
+    "message": "Więcej akcji"
+  },
+  "btnRename": {
+    "message": "Zmień nazwę"
+  },
+  "editInLibrary": {
+    "message": "Edytuj w bibliotece"
+  },
+  "copyLinkToText": {
+    "message": "Kopiuj link do tego tekstu"
+  },
+  "btnDelete": {
+    "message": "Usuń"
+  },
+  "btnUndo": {
+    "message": "Cofnij"
+  },
+  "statusSaved": {
+    "message": "Zapisano miejsce."
+  },
+  "statusUpdated": {
+    "message": "Zaktualizowano zapisane miejsce."
+  },
+  "statusCannotSave": {
+    "message": "Na tej stronie nie można używać rozszerzeń (np. na stronach about: i stronie dodatków)."
+  },
+  "copiedLink": {
+    "message": "Skopiowano link."
+  },
+  "copyFailed": {
+    "message": "Nie udało się skopiować linku."
+  },
+  "deletedNotice": {
+    "message": "Usunięto: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bannerTitle": {
+    "message": "Wrócić do miejsca, w którym przerwano czytanie?"
+  },
+  "bannerSub": {
+    "message": "Ostatnio czytano do $P1$% tej strony",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bannerDismiss": {
+    "message": "Nie teraz"
+  },
+  "bannerNever": {
+    "message": "Nie na tej witrynie"
+  },
+  "toastSaved": {
+    "message": "Zapisano miejsce · $P1$%",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastUpdated": {
+    "message": "Zaktualizowano miejsce · $P1$%",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastResumed": {
+    "message": "Wznowiono czytanie od $P1$% strony",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastStartOver": {
+    "message": "Od początku"
+  },
+  "toastNoMarkers": {
+    "message": "Brak zapisanych miejsc na tej stronie"
+  },
+  "toastMarker": {
+    "message": "$P1$ z $P2$ · $P3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "libraryTitle": {
+    "message": "Biblioteka ScrollMark"
+  },
+  "viewLabel": {
+    "message": "Widok"
+  },
+  "searchLibrary": {
+    "message": "Szukaj w tytułach, tekście, notatkach i tagach"
+  },
+  "sortLabel": {
+    "message": "Sortuj według"
+  },
+  "sortNewest": {
+    "message": "Od najnowszych"
+  },
+  "sortOldest": {
+    "message": "Od najstarszych"
+  },
+  "sortTitle": {
+    "message": "Tytuł A–Z"
+  },
+  "sortSite": {
+    "message": "Witryna"
+  },
+  "exportHeading": {
+    "message": "Eksport"
+  },
+  "exportScope": {
+    "message": "Co wyeksportować"
+  },
+  "btnCancel": {
+    "message": "Anuluj"
+  },
+  "exportButton": {
+    "message": "Eksportuj"
+  },
+  "viewPage": {
+    "message": "Ta strona"
+  },
+  "viewAll": {
+    "message": "Wszystkie zapisane miejsca"
+  },
+  "viewWeek": {
+    "message": "Ten tydzień"
+  },
+  "viewUntagged": {
+    "message": "Bez tagów"
+  },
+  "viewReading": {
+    "message": "Zapamiętane miejsca czytania"
+  },
+  "viewSettings": {
+    "message": "Ustawienia"
+  },
+  "navTags": {
+    "message": "Tagi"
+  },
+  "navSites": {
+    "message": "Witryny"
+  },
+  "btnExport": {
+    "message": "Eksport"
+  },
+  "btnImport": {
+    "message": "Import"
+  },
+  "selectAria": {
+    "message": "Zaznacz $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "subtitleSaved": {
+    "message": "Zapisane na tym urządzeniu: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "subtitleMatches": {
+    "message": "Liczba wyników: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nSelected": {
+    "message": "Wybrane: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "btnAddTag": {
+    "message": "Dodaj tag"
+  },
+  "clearSelection": {
+    "message": "Wyczyść zaznaczenie"
+  },
+  "detailEmpty": {
+    "message": "Wybierz zapisane miejsce, aby zobaczyć szczegóły."
+  },
+  "notePlaceholder": {
+    "message": "Dodaj notatkę"
+  },
+  "removeTag": {
+    "message": "Usuń tag $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "addTagPlus": {
+    "message": "+ Dodaj tag"
+  },
+  "btnBack": {
+    "message": "Wstecz"
+  },
+  "selectedPosition": {
+    "message": "Wybrane miejsce"
+  },
+  "fieldName": {
+    "message": "Nazwa"
+  },
+  "savedAgo": {
+    "message": "zapisano $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "anchoredText": {
+    "message": "Powiązane z tym fragmentem tekstu"
+  },
+  "mediaAt": {
+    "message": "Miejsce w nagraniu: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fieldNote": {
+    "message": "Notatka"
+  },
+  "fieldTags": {
+    "message": "Tagi"
+  },
+  "openAtPosition": {
+    "message": "Otwórz w zapisanym miejscu"
+  },
+  "taggedN": {
+    "message": "Liczba tagów: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportJson": {
+    "message": "Kopia zapasowa ScrollMark (JSON)"
+  },
+  "exportJsonHint": {
+    "message": "Można zaimportować z powrotem do ScrollMark."
+  },
+  "exportMarkdown": {
+    "message": "Eksport do Markdown"
+  },
+  "exportMarkdownHint": {
+    "message": "Czytelna lista zapisanych miejsc z notatkami i linkami do odpowiednich fragmentów stron."
+  },
+  "exportHtml": {
+    "message": "Zakładki przeglądarki (HTML)"
+  },
+  "exportHtmlHint": {
+    "message": "Możesz zaimportować je w Firefoksie, Chrome i innych przeglądarkach."
+  },
+  "scopeAll": {
+    "message": "Wszystkie pozycje ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeView": {
+    "message": "Bieżący widok ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeSelected": {
+    "message": "Zaznaczone ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
   "exportedStatus": {
-    "message": "Wyeksportowano: $COUNT$",
-    "placeholders": { "count": { "content": "$1" } }
+    "message": "Wyeksportowano: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "importedStatus": {
-    "message": "Zaimportowano: $ADDED$, pominięto: $SKIPPED$ (duplikaty lub nieprawidłowe).",
-    "placeholders": { "added": { "content": "$1" }, "skipped": { "content": "$2" } }
+    "message": "Zaimportowano: $P1$. Pominięto: $P2$ (duplikaty lub nieprawidłowe wpisy).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   },
-  "importBadJson": { "message": "Ten plik nie jest prawidłowym plikiem JSON." },
-  "importBadFormat": { "message": "Ten plik nie wygląda na eksport ScrollMark." }
+  "importBadJson": {
+    "message": "Ten plik nie jest prawidłowym plikiem JSON."
+  },
+  "importBadFormat": {
+    "message": "Ten plik nie wygląda na eksport ScrollMark."
+  },
+  "readingOff": {
+    "message": "Zapamiętywanie miejsca czytania jest wyłączone. Włącz tę funkcję w ustawieniach, aby automatycznie wracać do ostatnio czytanych miejsc."
+  },
+  "readingHelp": {
+    "message": "Zapamiętuje miejsca, w których kończysz czytanie stron. Dane są przechowywane tylko na tym urządzeniu."
+  },
+  "readingClearAll": {
+    "message": "Wyczyść zapamiętane miejsca czytania"
+  },
+  "readingClearConfirm": {
+    "message": "Spowoduje to usunięcie zapamiętanych miejsc na $P1$ stronach. Zapisane miejsca pozostaną bez zmian.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingEmpty": {
+    "message": "Nie zapisano jeszcze żadnych miejsc czytania."
+  },
+  "btnOpen": {
+    "message": "Otwórz"
+  },
+  "readingSave": {
+    "message": "Zapisz jako zakładkę"
+  },
+  "readingSaved": {
+    "message": "Zapisano w bibliotece."
+  },
+  "readingRemove": {
+    "message": "Usuń"
+  },
+  "settingSaved": {
+    "message": "Zapisano"
+  },
+  "setHighlight": {
+    "message": "Podświetlenie"
+  },
+  "setHighlightOn": {
+    "message": "Podświetl miejsce po przejściu do niego"
+  },
+  "setHighlightHelp": {
+    "message": "Na chwilę podświetla miejsce, do którego nastąpiło przejście."
+  },
+  "setHighlightColor": {
+    "message": "Kolor podświetlenia"
+  },
+  "setHighlightSeconds": {
+    "message": "Czas podświetlenia (sekundy)"
+  },
+  "setMarkers": {
+    "message": "Znaczniki"
+  },
+  "setMarkersOn": {
+    "message": "Pokazuj znaczniki obok paska przewijania"
+  },
+  "setMarkersHelp": {
+    "message": "Ponumerowane znaczniki pokazują miejsca zapisane na stronie."
+  },
+  "setAutoOn": {
+    "message": "Automatycznie wracaj do miejsca, w którym przerwano czytanie"
+  },
+  "setAutoHelp": {
+    "message": "Zapamiętuje miejsce, w którym przerwano czytanie długich stron. Funkcja jest domyślnie wyłączona i nigdy nie działa w oknach prywatnych."
+  },
+  "setAutoMode": {
+    "message": "Po powrocie na stronę"
+  },
+  "modePrompt": {
+    "message": "Najpierw zapytaj"
+  },
+  "modeSilent": {
+    "message": "Przejdź tam od razu"
+  },
+  "setAutoMin": {
+    "message": "Minimalny postęp (%)"
+  },
+  "setAutoMinHelp": {
+    "message": "Pomijaj strony, które zostały przewinięte tylko nieznacznie."
+  },
+  "setRetention": {
+    "message": "Usuwaj zapamiętane strony po (dniach)"
+  },
+  "setRetentionHelp": {
+    "message": "Starsze wpisy są automatycznie usuwane."
+  },
+  "setMaxPages": {
+    "message": "Maksymalna liczba zapamiętywanych stron"
+  },
+  "setExcluded": {
+    "message": "Nie zapamiętuj stron z tych witryn"
+  },
+  "setExcludedHelp": {
+    "message": "Wpisz każdą witrynę w osobnym wierszu, np. example.com. Poddomeny również zostaną wykluczone."
+  },
+  "setOpening": {
+    "message": "Otwieranie zapisanych miejsc"
+  },
+  "setOpenIn": {
+    "message": "Otwieraj zapisane miejsca z wyskakującego okna i panelu bocznego w"
+  },
+  "setOpenInHelp": {
+    "message": "Biblioteka zawsze otwiera strony w nowej karcie."
+  },
+  "openNewTab": {
+    "message": "Nowej karcie"
+  },
+  "openCurrentTab": {
+    "message": "Bieżącej karcie"
+  },
+  "setAppearance": {
+    "message": "Wygląd"
+  },
+  "setTheme": {
+    "message": "Motyw"
+  },
+  "themeSystem": {
+    "message": "Zgodny z ustawieniami systemu"
+  },
+  "themeLight": {
+    "message": "Jasny"
+  },
+  "themeDark": {
+    "message": "Ciemny"
+  },
+  "setShortcuts": {
+    "message": "Skróty klawiszowe"
+  },
+  "shortcutNone": {
+    "message": "Nie przypisano"
+  },
+  "changeShortcuts": {
+    "message": "Zmień skróty"
+  },
+  "setAbout": {
+    "message": "O dodatku"
+  },
+  "aboutText": {
+    "message": "ScrollMark $P1$ — autor: wierucha. Wszystkie dane pozostają na tym urządzeniu.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  }
 }
