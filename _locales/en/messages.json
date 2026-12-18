@@ -1,44 +1,583 @@
 {
-  "extName": { "message": "ScrollMark" },
-  "extDescription": { "message": "Bookmark exact positions on webpages and return to them later." },
-  "cmdSave": { "message": "Save the current scroll position" },
-  "menuSave": { "message": "Bookmark this position with ScrollMark" },
-  "saveButton": { "message": "＋ Save current position" },
-  "savedPositions": { "message": "Saved positions" },
-  "positionsCount": {
-    "message": "Saved positions: $COUNT$",
-    "placeholders": { "count": { "content": "$1" } }
+  "extName": {
+    "message": "ScrollMark"
   },
-  "searchPlaceholder": { "message": "Search saved positions" },
-  "emptyNone": { "message": "No saved positions yet.\nScroll to a spot and save it." },
-  "emptyNoMatches": { "message": "No matches." },
-  "groupThisPage": { "message": "On this page" },
-  "groupOther": { "message": "Other pages" },
-  "btnOpen": { "message": "Open" },
-  "btnRename": { "message": "Rename" },
-  "btnDelete": { "message": "Delete" },
-  "btnUndo": { "message": "Undo" },
-  "deletedNotice": { "message": "Position deleted." },
-  "statusSaved": { "message": "Position saved." },
-  "statusUpdated": { "message": "Updated the existing position at this spot." },
-  "statusCannotSave": { "message": "This page doesn't allow extensions (for example about: pages or the add-ons site)." },
-  "footerLocal": { "message": "Saved locally in this Firefox profile." },
-  "footerBackup": { "message": "Export / import" },
-  "optionsTitle": { "message": "ScrollMark – Export / import" },
-  "exportHeading": { "message": "Export" },
-  "exportHelp": { "message": "Download all saved positions as a JSON file." },
-  "exportButton": { "message": "Export bookmarks" },
-  "importHeading": { "message": "Import" },
-  "importHelp": { "message": "Add positions from a ScrollMark export. Existing ones are kept." },
-  "importButton": { "message": "Import bookmarks…" },
+  "extDescription": {
+    "message": "Bookmark exact positions on webpages, resume where you left off and find them again in a searchable library."
+  },
+  "cmdSave": {
+    "message": "Save the current scroll position"
+  },
+  "cmdNext": {
+    "message": "Jump to the next saved position on this page"
+  },
+  "cmdPrev": {
+    "message": "Jump to the previous saved position on this page"
+  },
+  "cmdSidebar": {
+    "message": "Open or close the ScrollMark sidebar"
+  },
+  "menuSave": {
+    "message": "Bookmark this position with ScrollMark"
+  },
+  "openLibrary": {
+    "message": "Open library"
+  },
+  "toggleSidebar": {
+    "message": "Show or hide the sidebar"
+  },
+  "openSettings": {
+    "message": "Settings"
+  },
+  "saveButton": {
+    "message": "Save this position"
+  },
+  "resumeTitle": {
+    "message": "Resume reading"
+  },
+  "resumeSub": {
+    "message": "$P1$% · $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "bannerResume": {
+    "message": "Resume"
+  },
+  "searchPlaceholder": {
+    "message": "Search positions, notes, tags"
+  },
+  "searchLabel": {
+    "message": "Search saved positions"
+  },
+  "footerLocal": {
+    "message": "Stored on this device only"
+  },
+  "footerBackup": {
+    "message": "Export / import"
+  },
+  "emptyNone": {
+    "message": "No saved positions yet.\nScroll to a spot and save it."
+  },
+  "emptyNoMatches": {
+    "message": "No matches."
+  },
+  "groupThisPage": {
+    "message": "On this page"
+  },
+  "groupOther": {
+    "message": "Other pages"
+  },
+  "removeAllHere": {
+    "message": "Remove all"
+  },
+  "nPositions": {
+    "message": "Positions: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "showSite": {
+    "message": "Show positions from $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAria": {
+    "message": "Open: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "moreActions": {
+    "message": "More actions"
+  },
+  "btnRename": {
+    "message": "Rename"
+  },
+  "editInLibrary": {
+    "message": "Edit in library"
+  },
+  "copyLinkToText": {
+    "message": "Copy link to this text"
+  },
+  "btnDelete": {
+    "message": "Delete"
+  },
+  "btnUndo": {
+    "message": "Undo"
+  },
+  "statusSaved": {
+    "message": "Position saved."
+  },
+  "statusUpdated": {
+    "message": "Updated the existing position at this spot."
+  },
+  "statusCannotSave": {
+    "message": "This page doesn't allow extensions (for example about: pages or the add-ons site)."
+  },
+  "copiedLink": {
+    "message": "Link copied."
+  },
+  "copyFailed": {
+    "message": "Couldn't copy the link."
+  },
+  "deletedNotice": {
+    "message": "Deleted: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bannerTitle": {
+    "message": "Resume where you left off?"
+  },
+  "bannerSub": {
+    "message": "Last scrolled to $P1$% of this page",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bannerDismiss": {
+    "message": "Not now"
+  },
+  "bannerNever": {
+    "message": "Not on this site"
+  },
+  "toastSaved": {
+    "message": "Position saved · $P1$%",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastUpdated": {
+    "message": "Position updated · $P1$%",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastResumed": {
+    "message": "Resumed at $P1$%",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastStartOver": {
+    "message": "Start over"
+  },
+  "toastNoMarkers": {
+    "message": "No saved positions on this page"
+  },
+  "toastMarker": {
+    "message": "$P1$ of $P2$ · $P3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "libraryTitle": {
+    "message": "ScrollMark library"
+  },
+  "viewLabel": {
+    "message": "View"
+  },
+  "searchLibrary": {
+    "message": "Search titles, text, notes and tags"
+  },
+  "sortLabel": {
+    "message": "Sort by"
+  },
+  "sortNewest": {
+    "message": "Newest first"
+  },
+  "sortOldest": {
+    "message": "Oldest first"
+  },
+  "sortTitle": {
+    "message": "Title A–Z"
+  },
+  "sortSite": {
+    "message": "Site"
+  },
+  "exportHeading": {
+    "message": "Export"
+  },
+  "exportScope": {
+    "message": "What to export"
+  },
+  "btnCancel": {
+    "message": "Cancel"
+  },
+  "exportButton": {
+    "message": "Export"
+  },
+  "viewPage": {
+    "message": "This page"
+  },
+  "viewAll": {
+    "message": "All positions"
+  },
+  "viewWeek": {
+    "message": "This week"
+  },
+  "viewUntagged": {
+    "message": "Untagged"
+  },
+  "viewReading": {
+    "message": "Reading memory"
+  },
+  "viewSettings": {
+    "message": "Settings"
+  },
+  "navTags": {
+    "message": "Tags"
+  },
+  "navSites": {
+    "message": "Sites"
+  },
+  "btnExport": {
+    "message": "Export"
+  },
+  "btnImport": {
+    "message": "Import"
+  },
+  "selectAria": {
+    "message": "Select $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "subtitleSaved": {
+    "message": "$P1$ saved on this device",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "subtitleMatches": {
+    "message": "$P1$ matches",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nSelected": {
+    "message": "$P1$ selected",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "btnAddTag": {
+    "message": "Add tag"
+  },
+  "clearSelection": {
+    "message": "Clear selection"
+  },
+  "detailEmpty": {
+    "message": "Select a position to see its details."
+  },
+  "notePlaceholder": {
+    "message": "Add a note"
+  },
+  "removeTag": {
+    "message": "Remove tag $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "addTagPlus": {
+    "message": "+ Add tag"
+  },
+  "btnBack": {
+    "message": "Back"
+  },
+  "selectedPosition": {
+    "message": "Selected position"
+  },
+  "fieldName": {
+    "message": "Name"
+  },
+  "savedAgo": {
+    "message": "saved $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "anchoredText": {
+    "message": "Anchored to this text"
+  },
+  "mediaAt": {
+    "message": "Video / audio position: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fieldNote": {
+    "message": "Note"
+  },
+  "fieldTags": {
+    "message": "Tags"
+  },
+  "openAtPosition": {
+    "message": "Open at this position"
+  },
+  "taggedN": {
+    "message": "Tagged: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportJson": {
+    "message": "ScrollMark backup (JSON)"
+  },
+  "exportJsonHint": {
+    "message": "Can be imported back into ScrollMark."
+  },
+  "exportMarkdown": {
+    "message": "Markdown list"
+  },
+  "exportMarkdownHint": {
+    "message": "Readable notes with links to the saved text."
+  },
+  "exportHtml": {
+    "message": "Browser bookmarks (HTML)"
+  },
+  "exportHtmlHint": {
+    "message": "Import into Firefox, Chrome and others."
+  },
+  "scopeAll": {
+    "message": "All positions ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeView": {
+    "message": "Current view ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeSelected": {
+    "message": "Selected ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
   "exportedStatus": {
-    "message": "Exported: $COUNT$",
-    "placeholders": { "count": { "content": "$1" } }
+    "message": "Exported: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "importedStatus": {
-    "message": "Imported: $ADDED$, skipped: $SKIPPED$ (duplicates or invalid).",
-    "placeholders": { "added": { "content": "$1" }, "skipped": { "content": "$2" } }
+    "message": "Imported: $P1$, skipped: $P2$ (duplicates or invalid).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   },
-  "importBadJson": { "message": "That file isn't valid JSON." },
-  "importBadFormat": { "message": "That file doesn't look like a ScrollMark export." }
+  "importBadJson": {
+    "message": "That file isn't valid JSON."
+  },
+  "importBadFormat": {
+    "message": "That file doesn't look like a ScrollMark export."
+  },
+  "readingOff": {
+    "message": "Reading memory is turned off. Turn it on in settings to resume pages automatically."
+  },
+  "readingHelp": {
+    "message": "Where you stopped on pages you read. Kept on this device only."
+  },
+  "readingClearAll": {
+    "message": "Clear reading memory"
+  },
+  "readingClearConfirm": {
+    "message": "This removes $P1$ remembered pages. Your saved positions are not affected.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingEmpty": {
+    "message": "Nothing remembered yet."
+  },
+  "btnOpen": {
+    "message": "Open"
+  },
+  "readingSave": {
+    "message": "Save as bookmark"
+  },
+  "readingSaved": {
+    "message": "Saved to your library."
+  },
+  "readingRemove": {
+    "message": "Remove"
+  },
+  "settingSaved": {
+    "message": "Saved"
+  },
+  "setHighlight": {
+    "message": "Highlight"
+  },
+  "setHighlightOn": {
+    "message": "Highlight the spot after jumping"
+  },
+  "setHighlightHelp": {
+    "message": "Briefly marks where you landed."
+  },
+  "setHighlightColor": {
+    "message": "Highlight color"
+  },
+  "setHighlightSeconds": {
+    "message": "Highlight duration (seconds)"
+  },
+  "setMarkers": {
+    "message": "Markers"
+  },
+  "setMarkersOn": {
+    "message": "Show markers next to the scrollbar"
+  },
+  "setMarkersHelp": {
+    "message": "Numbered pills show where your positions are on a page."
+  },
+  "setAutoOn": {
+    "message": "Resume pages automatically"
+  },
+  "setAutoHelp": {
+    "message": "Remembers where you stopped scrolling on long pages. Off by default, and never active in private windows."
+  },
+  "setAutoMode": {
+    "message": "When you return to a page"
+  },
+  "modePrompt": {
+    "message": "Ask me first"
+  },
+  "modeSilent": {
+    "message": "Jump there right away"
+  },
+  "setAutoMin": {
+    "message": "Minimum progress (%)"
+  },
+  "setAutoMinHelp": {
+    "message": "Ignore pages you only scrolled a little."
+  },
+  "setRetention": {
+    "message": "Forget pages after (days)"
+  },
+  "setRetentionHelp": {
+    "message": "Older entries are removed automatically."
+  },
+  "setMaxPages": {
+    "message": "Most pages to remember"
+  },
+  "setExcluded": {
+    "message": "Never remember these sites"
+  },
+  "setExcludedHelp": {
+    "message": "One per line, for example example.com. Subdomains are included."
+  },
+  "setOpening": {
+    "message": "Opening positions"
+  },
+  "setOpenIn": {
+    "message": "Open from the popup and sidebar in"
+  },
+  "setOpenInHelp": {
+    "message": "The library always opens a new tab."
+  },
+  "openNewTab": {
+    "message": "New tab"
+  },
+  "openCurrentTab": {
+    "message": "Current tab"
+  },
+  "setAppearance": {
+    "message": "Appearance"
+  },
+  "setTheme": {
+    "message": "Theme"
+  },
+  "themeSystem": {
+    "message": "Match system"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "setShortcuts": {
+    "message": "Keyboard shortcuts"
+  },
+  "shortcutNone": {
+    "message": "Not set"
+  },
+  "changeShortcuts": {
+    "message": "Change shortcuts"
+  },
+  "setAbout": {
+    "message": "About"
+  },
+  "aboutText": {
+    "message": "ScrollMark $P1$ by wierucha. Everything stays on this device.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  }
 }
